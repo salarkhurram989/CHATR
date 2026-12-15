@@ -1,0 +1,1 @@
+import type { CapacitorConfig } from '@capacitor/cli'; const config:CapacitorConfig={appId:'com.chatr.messaging',appName:'CHATR',webDir:'dist',bundledWebRuntime:false}; export default config;
