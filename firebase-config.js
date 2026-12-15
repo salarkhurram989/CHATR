@@ -1,0 +1,3 @@
+// Replace these placeholders with the Web App config from Firebase Console.
+// This client config is not a password; protect your database with the rules in firestore.rules.
+export const firebaseConfig = {apiKey:"YOUR_API_KEY",authDomain:"YOUR_PROJECT.firebaseapp.com",projectId:"YOUR_PROJECT_ID",storageBucket:"YOUR_PROJECT.firebasestorage.app",messagingSenderId:"YOUR_SENDER_ID",appId:"YOUR_APP_ID"};
