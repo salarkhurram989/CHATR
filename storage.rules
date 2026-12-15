@@ -1,10 +1,1 @@
-rules_version = '2';
-service firebase.storage {
- match /b/{bucket}/o {
-  match /chat-images/{chatId}/{userId}/{fileName} {
-   function member(){return request.auth!=null && firestore.exists(/databases/(default)/documents/chats/$(chatId)) && request.auth.uid in firestore.get(/databases/(default)/documents/chats/$(chatId)).data.members;}
-   allow read: if member();
-   allow write: if member() && request.auth.uid==userId && request.resource.size<5*1024*1024 && request.resource.contentType.matches('image/.*');
-  }
- }
-}
+rules_version = '2';service firebase.storage {match /b/{bucket}/o {match /chat-images/{chatId}/{userId}/{fileName} {function member(){return request.auth!=null&&firestore.exists(/databases/(default)/documents/chats/$(chatId))&&request.auth.uid in firestore.get(/databases/(default)/documents/chats/$(chatId)).data.members;}allow read:if member();allow write:if member()&&request.auth.uid==userId&&request.resource.size<5*1024*1024&&request.resource.contentType.matches('image/.*');}}}
