@@ -1,1 +1,33 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101010"><meta name="description" content="CHATR messaging"><link rel="manifest" href="./manifest.webmanifest"><link rel="icon" href="./icon.svg"><link rel="stylesheet" href="./styles.css"><title>CHATR</title></head><body><div class="shell"><header><a class="brand" href="./"><span class="mark">◌</span><span>CHATR<small>CHAT WITHOUT THE NOISE</small></span></a><button id="logout" class="ghost hidden">Log out</button></header><main id="authView"><section class="hero"><p class="eyebrow">YOUR SPACE TO CONNECT</p><h1>Conversations<br><span>without the noise.</span></h1><p>Private one-to-one chats and group conversations, together in one simple place.</p></section><section class="panel auth"><div class="tabs"><button id="loginTab" class="tab active">Log in</button><button id="signupTab" class="tab">Create account</button></div><form id="authForm"><label id="displayNameWrap" class="hidden">Display name<input id="displayName" maxlength="40"></label><label id="usernameWrap" class="hidden">Username<input id="username" minlength="3" maxlength="20" placeholder="alex_01"></label><label>Email<input id="email" type="email" required></label><label>Password<input id="password" type="password" minlength="6" required></label><button id="authSubmit" class="primary full">Log in</button><p id="authError" class="error"></p></form><p class="fine">Use CHATR respectfully. Keep sensitive information private.</p></section></main><main id="appView" class="hidden"><aside class="panel sidebar"><div class="sidebarTop"><div><p class="eyebrow">YOUR SPACE</p><h2>Messages</h2></div><button id="newGroup" class="ghost">＋ Group</button></div><input id="userSearch" class="search" placeholder="Find people by username"><div id="searchResults"></div><p class="eyebrow recent">RECENT CHATS</p><div id="chatList"></div></aside><section class="panel conversation"><div id="emptyState" class="empty"><div class="emptyMark">◌</div><h2>Your chats belong here.</h2><p>Search for someone or create a group.</p></div><div id="chatView" class="hidden chatView"><div class="chatHeader"><div id="peerAvatar" class="avatar">C</div><div><b id="peerName">Chat</b><small id="peerMeta">Conversation</small></div><span id="groupBadge" class="badge hidden">GROUP</span></div><div id="messages" class="messages"></div><form id="composer" class="composer"><input id="messageInput" placeholder="Write a message…" maxlength="3000"><button class="primary">Send ↗</button></form><p id="chatStatus" class="status"></p></div></section></main><footer>CHATR · SIMPLE. PRIVATE. CONNECTED.</footer></div><script type="module" src="./app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101010">
+  <meta name="description" content="CHATR — simple messaging for private conversations and groups.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="CHATR">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="./icon.svg">
+  <link rel="stylesheet" href="./styles.css">
+  <title>CHATR</title>
+</head>
+<body>
+  <div class="shell">
+    <header><a class="brand" href="./"><span class="mark">◌</span><span>CHATR<small>CHAT WITHOUT THE NOISE</small></span></a><button id="logout" class="ghost hidden">Log out</button></header>
+    <main id="authView">
+      <section class="hero"><p class="eyebrow">YOUR SPACE TO CONNECT</p><h1>Conversations<br><span>without the noise.</span></h1><p>Private one-to-one chats and group conversations, together in one simple place.</p></section>
+      <section class="panel auth"><div class="tabs"><button id="loginTab" class="tab active">Log in</button><button id="signupTab" class="tab">Create account</button></div><form id="authForm"><label id="displayNameWrap" class="hidden">Display name<input id="displayName" maxlength="40"></label><label id="usernameWrap" class="hidden">Username<input id="username" minlength="3" maxlength="20" placeholder="alex_01"></label><label>Email<input id="email" type="email" required></label><label>Password<input id="password" type="password" minlength="6" required></label><button id="authSubmit" class="primary full">Log in</button><p id="authError" class="error"></p></form><p class="fine">Use CHATR respectfully. Keep sensitive information private.</p></section>
+    </main>
+    <main id="appView" class="hidden">
+      <aside class="panel sidebar"><div class="sidebarTop"><div><p class="eyebrow">YOUR SPACE</p><h2>Messages</h2></div><button id="newGroup" class="ghost">＋ Group</button></div><input id="userSearch" class="search" placeholder="Find people by username"><div id="searchResults"></div><p class="eyebrow recent">RECENT CHATS</p><div id="chatList"></div></aside>
+      <section class="panel conversation"><div id="emptyState" class="empty"><div class="emptyMark">◌</div><h2>Your chats belong here.</h2><p>Search for someone or create a group.</p></div><div id="chatView" class="hidden chatView"><div class="chatHeader"><div id="peerAvatar" class="avatar">C</div><div><b id="peerName">Chat</b><small id="peerMeta">Conversation</small></div><span id="groupBadge" class="badge hidden">GROUP</span></div><div id="messages" class="messages"></div><form id="composer" class="composer"><input id="messageInput" placeholder="Write a message…" maxlength="3000"><button class="primary">Send ↗</button></form><p id="chatStatus" class="status"></p></div></section>
+    </main>
+    <footer>CHATR · SIMPLE. PRIVATE. CONNECTED.</footer>
+  </div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
