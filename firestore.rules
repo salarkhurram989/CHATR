@@ -24,8 +24,7 @@ service cloud.firestore {
         && request.resource.data.uid == uid
         && request.resource.data.usernameLower is string
         && request.resource.data.usernameLower.matches('^[a-z0-9_]{3,20}$')
-        && exists(/databases/$(database)/documents/usernames/$(request.resource.data.usernameLower))
-        && get(/databases/$(database)/documents/usernames/$(request.resource.data.usernameLower)).data.uid == uid;
+        && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.usernameLower)).data.uid == uid;
       allow update, delete: if false;
     }
 
