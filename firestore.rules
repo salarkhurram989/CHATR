@@ -8,6 +8,17 @@ service cloud.firestore {
         && request.auth.uid in get(/databases/$(database)/documents/chats/$(chatId)).data.members;
     }
 
+    function validProfile(uid) {
+      return signedIn()
+        && request.auth.uid == uid
+        && request.resource.data.uid == uid
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() >= 2
+        && request.resource.data.usernameLower is string
+        && request.resource.data.usernameLower.matches('^[a-z0-9_]{3,20}$')
+        && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.usernameLower)).data.uid == uid;
+    }
+
     match /usernames/{username} {
       allow read: if signedIn();
       allow create: if signedIn()
@@ -19,13 +30,13 @@ service cloud.firestore {
 
     match /users/{uid} {
       allow read: if signedIn();
-      allow create: if signedIn()
-        && request.auth.uid == uid
-        && request.resource.data.uid == uid
-        && request.resource.data.usernameLower is string
-        && request.resource.data.usernameLower.matches('^[a-z0-9_]{3,20}$')
-        && getAfter(/databases/$(database)/documents/usernames/$(request.resource.data.usernameLower)).data.uid == uid;
-      allow update, delete: if false;
+      allow create: if validProfile(uid);
+      // Only allow completing a profile that is still missing its username
+      // or display name. Completed profiles cannot be overwritten.
+      allow update: if validProfile(uid)
+        && (resource.data.get('usernameLower', '') == ''
+          || resource.data.get('displayName', '') == '');
+      allow delete: if false;
     }
 
     match /chats/{chatId} {
