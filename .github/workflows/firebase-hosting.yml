@@ -24,13 +24,34 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Build CHATR
-        run: npm run build
-
       - name: Authenticate with Google Cloud
         uses: google-github-actions/auth@v2
         with:
           credentials_json: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_CHATR_1870C }}
+
+      - name: Fetch current Firebase web app config
+        run: npx --yes firebase-tools@13 apps:sdkconfig WEB 1:469282948391:web:02de6099c5951ec67cd502 --project chatr-1870c --non-interactive --out firebase-js-config.json
+
+      - name: Update app config from Firebase
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const config = JSON.parse(fs.readFileSync('firebase-js-config.json', 'utf8'));
+          const expected = {
+            projectId: 'chatr-1870c',
+            appId: '1:469282948391:web:02de6099c5951ec67cd502'
+          };
+          if (!config.apiKey || config.projectId !== expected.projectId || config.appId !== expected.appId) {
+            throw new Error('Firebase returned a configuration for an unexpected app or project.');
+          }
+          const fields = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId', 'measurementId'];
+          const clean = Object.fromEntries(fields.filter(key => config[key] !== undefined).map(key => [key, config[key]]));
+          fs.writeFileSync('firebase-config.js', 'export const firebaseConfig = ' + JSON.stringify(clean, null, 2) + ';\\n');
+          console.log('Loaded official Firebase Web App configuration for ' + config.projectId + '; API key suffix: ' + config.apiKey.slice(-6));
+          NODE
+
+      - name: Build CHATR
+        run: npm run build
 
       - name: Deploy Firestore security rules
         run: npx --yes firebase-tools@13 deploy --only firestore:rules --project chatr-1870c --non-interactive
