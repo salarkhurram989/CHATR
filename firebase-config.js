@@ -2,7 +2,7 @@
 // This client config is safe to include in a public web app.
 // Protect user data with Firestore and Storage Security Rules.
 export const firebaseConfig = {
-  apiKey: "AIzaSyD9F9OWzZQEBR-nSMT3yyqjjVzPwgBgU",
+  apiKey: "AIzaSyD9F9OWzZQEBR-nSMT3yyqjjVzPwgFdBgU",
   authDomain: "chatr-1870c.firebaseapp.com",
   projectId: "chatr-1870c",
   storageBucket: "chatr-1870c.firebasestorage.app",
