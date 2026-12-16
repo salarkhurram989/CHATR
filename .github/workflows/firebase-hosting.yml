@@ -46,7 +46,7 @@ jobs:
           }
           const fields = ['apiKey', 'authDomain', 'projectId', 'storageBucket', 'messagingSenderId', 'appId', 'measurementId'];
           const clean = Object.fromEntries(fields.filter(key => config[key] !== undefined).map(key => [key, config[key]]));
-          fs.writeFileSync('firebase-config.js', 'export const firebaseConfig = ' + JSON.stringify(clean, null, 2) + ';\\n');
+          fs.writeFileSync('firebase-config.js', 'export const firebaseConfig = ' + JSON.stringify(clean, null, 2) + ';\n');
           console.log('Loaded official Firebase Web App configuration for ' + config.projectId + '; API key suffix: ' + config.apiKey.slice(-6));
           NODE
 
