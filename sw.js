@@ -1,4 +1,4 @@
-const CACHE_NAME = "chatr-shell-v3";
+const CACHE_NAME = "chatr-shell-v4";
 const APP_SHELL = [
   "./",
   "./index.html",
